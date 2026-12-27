@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Brightforth checkout</title>
+<title>BrightSist checkout</title>
 <style>
 :root{--ink:#101014;--coral:#FF5A36;--coral2:#E8431F;--text:#1A1A22;--muted:#6B6B76;--line:#E3E3E8;--soft:#F7F7F9;--ok:#1F8A55;--bad:#C62828;
   --font:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -86,14 +86,14 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
 <div class="checkout" id="checkout">
   <aside class="summary">
     <div class="column">
-      <img src="logo.svg" alt="Brightforth">
+      <img src="logo.svg" alt="BrightSist">
       <p class="what" id="what">Add money to your wallet</p>
       <div class="amount" id="amount">&nbsp;</div>
       <ul class="items">
         <li><div><span id="item">Wallet top up</span><small id="itemnote">Credited as soon as the card is approved</small></div><span id="line">&nbsp;</span></li>
         <li class="total"><span>Total due today</span><span id="total">&nbsp;</span></li>
       </ul>
-      <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your card details go straight to Stripe and never reach Brightforth.</span></p>
+      <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your card details go straight to Stripe and never reach BrightSist.</span></p>
     </div>
   </aside>
   <main class="pay">
@@ -116,17 +116,17 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
 </div>
 <div class="receipt" id="done" hidden role="status">
   <div class="ticket">
-    <div class="top"><img src="logo.svg" alt="Brightforth"></div>
+    <div class="top"><img src="logo.svg" alt="BrightSist"></div>
     <div class="inner">
       <svg class="mark" id="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="45" pathLength="1"/><path d="M30 52l14 14 27-30" pathLength="1"/></svg>
       <h2 id="donetitle">Payment successful</h2>
       <div class="sum" id="donesum"></div>
       <dl id="details">
-        <div><dt>Paid to</dt><dd>Brightforth wallet</dd></div>
+        <div><dt>Paid to</dt><dd>BrightSist wallet</dd></div>
         <div><dt>Date</dt><dd id="when"></dd></div>
         <div><dt>Reference</dt><dd id="ref"></dd></div>
       </dl>
-      <p class="next" id="donetext">You can close this tab and go back to Brightforth.</p>
+      <p class="next" id="donetext">You can close this tab and go back to BrightSist.</p>
     </div>
   </div>
   <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Card processed by Stripe</span></p>
@@ -160,7 +160,7 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
     $('ref').textContent = secret.split('_secret_')[0].slice(-12).toUpperCase();
     if (saving) {
       $('details').hidden = true;
-      $('donetext').textContent = 'Go back to Brightforth and tap I have added it. You can close this tab.';
+      $('donetext').textContent = 'Go back to BrightSist and tap I have added it. You can close this tab.';
       finished('Card saved', true);
     } else {
       $('donesum').textContent = money(intentNow);
@@ -172,7 +172,7 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
   }
 
   if (saving) {
-    document.title = 'Brightforth save a card';
+    document.title = 'BrightSist save a card';
     $('what').textContent = 'Add a card to your wallet';
     $('amount').textContent = 'No charge';
     $('item').textContent = 'Saved card';
@@ -182,7 +182,7 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
     $('title').textContent = 'Save your card';
     $('paytext').textContent = 'Save card';
   }
-  if (!secret) { say('This link is missing its payment reference. Go back to Brightforth and start again.', 'err'); return; }
+  if (!secret) { say('This link is missing its payment reference. Go back to BrightSist and start again.', 'err'); return; }
 
   // method is either the card fields or the id of one of Stripe's test cards.
   function confirmWith(method) {
@@ -265,7 +265,7 @@ h1{margin:0 0 22px;font-size:18px;font-weight:700;letter-spacing:-.01em}
         if (intent.status === 'succeeded') { succeeded(); return; }
         if (intent.status === 'canceled') {
           $('details').hidden = true;
-          $('donetext').textContent = 'Go back to Brightforth and start again.';
+          $('donetext').textContent = 'Go back to BrightSist and start again.';
           finished('This payment was cancelled', false);
           return;
         }

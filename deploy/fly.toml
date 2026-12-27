@@ -1,4 +1,4 @@
-app = "brightforth-wallet-service"
+app = "brightsist-wallet-service"
 primary_region = "jnb"
 
 [build]

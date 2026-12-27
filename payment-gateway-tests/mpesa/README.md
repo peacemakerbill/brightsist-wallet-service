@@ -1,4 +1,4 @@
-<img src="../../docs/assets/banner.svg" width="100%" alt="Brightforth">
+<img src="../../docs/assets/banner.svg" width="100%" alt="BrightSist">
 
 # <img src="../../docs/assets/icons/flask.svg" width="28" height="28" alt="">&nbsp;M-Pesa sandbox tests
 
@@ -30,10 +30,10 @@ The animation is an illustration of a B2B run with a placeholder address and acc
 
 You need:
 
-- The Brightforth repos side by side in one folder, with `brightforth/dev.sh` able to start them (Docker and Java 21).
+- The BrightSist repos side by side in one folder, with `brightsist/dev.sh` able to start them (Docker and Java 21).
 - Python 3. The script uses the standard library only.
 - [zrok](https://zrok.io), enabled once on your machine with `zrok2 enable <your token>` (`zrok enable` on version 1).
-- A Daraja sandbox app, with its keys and test credentials in `brightforth-wallet-service/.env`.
+- A Daraja sandbox app, with its keys and test credentials in `brightsist-wallet-service/.env`.
 - An admin or finance account, and a second account with the plain user role. Staff accounts hold no wallet, so STK push, B2C and B2Pochi need the normal user. That user also needs a balance for B2C and B2Pochi.
 
 Settings the tests read. `.env.example` lists all of them. Keep the values in `.env`, never in this folder.
@@ -60,7 +60,7 @@ Set `EMAIL_ASSETS_URL=embed` in the wallet `.env` and `EMAIL_LOGO_URL=embed` in 
 From the folder that holds the repos:
 
 ```
-python3 brightforth-wallet-service/payment-gateway-tests/mpesa/test_mpesa.py
+python3 brightsist-wallet-service/payment-gateway-tests/mpesa/test_mpesa.py
 ```
 
 | Option | What it does |
@@ -73,7 +73,7 @@ Test names: `stk`, `c2b`, `balance`, `status`, `b2b`, `hakikisha`, `b2pochi`, `b
 The script stops and starts your whole local stack. When you have finished testing, restart it so the wallet stops using the closed tunnel address:
 
 ```
-cd brightforth && ./dev.sh stop && ./dev.sh start
+cd brightsist && ./dev.sh stop && ./dev.sh start
 ```
 
 <img src="../../docs/assets/divider.svg" width="100%" alt="">
@@ -93,7 +93,7 @@ B2C and B2Pochi pay a number saved on the user's wallet. The script saves the sa
 
 B2B asks whether to pay a till or a paybill, takes the number and, for a paybill, the account number. It shows the business name Safaricom returns before paying.
 
-Set `BF_WAIT` to wait longer for callbacks, in seconds. Set `BRIGHTFORTH_ROOT` if the repos are somewhere the script cannot find them.
+Set `BF_WAIT` to wait longer for callbacks, in seconds. Set `BRIGHTSIST_ROOT` if the repos are somewhere the script cannot find them.
 
 <img src="../../docs/assets/divider.svg" width="100%" alt="">
 
@@ -216,4 +216,4 @@ The sandbox shortcode is already registered for Pull Transactions, so no registr
 | `You haven't added an M-Pesa phone number` | Use the current copy of the script, or add one on the user's wallet |
 | `Insufficient funds` | Credit the normal user's wallet |
 | `Already registered to another account` | Another wallet holds the sandbox number. Remove it there |
-| Something else | Read `brightforth/logs/wallet.log` before restarting, because a restart overwrites it |
+| Something else | Read `brightsist/logs/wallet.log` before restarting, because a restart overwrites it |

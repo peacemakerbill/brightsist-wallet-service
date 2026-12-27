@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Brightforth wallet</title>
+<title>BrightSist wallet</title>
 <style>
 :root{--ink:#101014;--coral:#FF5A36;--coral2:#E8431F;--text:#1A1A22;--muted:#6B6B76;--line:#E3E3E8;--soft:#F7F7F9;--ok:#1F8A55;--bad:#C62828;
   --font:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -36,22 +36,22 @@ dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 <body>
 <div class="receipt">
   <div class="ticket">
-    <div class="top"><img src="logo.svg" alt="Brightforth"></div>
+    <div class="top"><img src="logo.svg" alt="BrightSist"></div>
     <div class="inner">
       <svg class="mark" id="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="45" pathLength="1"/><path d="M30 52l14 14 27-30" pathLength="1"/></svg>
       <h2 id="title">Bank details sent</h2>
       <p id="text">Stripe is checking them, which usually takes a moment.</p>
-      <p class="next" id="next">You can close this tab and go back to Brightforth.</p>
+      <p class="next" id="next">You can close this tab and go back to BrightSist.</p>
     </div>
   </div>
-  <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bank details are held by Stripe, not by Brightforth</span></p>
+  <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bank details are held by Stripe, not by BrightSist</span></p>
 </div>
 <script>
 if (new URLSearchParams(location.search).get('r') === 'retry') {
   document.getElementById('mark').style.display = 'none';
   document.getElementById('title').textContent = 'That link has expired';
   document.getElementById('text').textContent = 'Stripe links work once and only for a short time.';
-  document.getElementById('next').textContent = 'Go back to Brightforth and link your bank account again.';
+  document.getElementById('next').textContent = 'Go back to BrightSist and link your bank account again.';
 }
 </script>
 </body>

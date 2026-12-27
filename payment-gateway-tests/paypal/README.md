@@ -1,4 +1,4 @@
-<img src="../../docs/assets/banner.svg" width="100%" alt="Brightforth">
+<img src="../../docs/assets/banner.svg" width="100%" alt="BrightSist">
 
 # <img src="../../docs/assets/icons/flask.svg" width="28" height="28" alt="">&nbsp;PayPal tests
 
@@ -32,7 +32,7 @@ For normal use the wallet also needs `PAYPAL_WEBHOOK_ID`. The steps are written 
 
 ## <img src="../../docs/assets/icons/flask.svg" width="22" height="22" alt="">&nbsp;3. Run the tests
 
-    cd ~/MyProjects/brightforth/brightforth-wallet-service/payment-gateway-tests/paypal
+    cd ~/MyProjects/brightsist/brightsist-wallet-service/payment-gateway-tests/paypal
     python3 test_paypal.py
     python3 test_paypal.py --only deposit
 

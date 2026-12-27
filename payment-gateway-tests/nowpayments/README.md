@@ -1,4 +1,4 @@
-<img src="../../docs/assets/banner.svg" width="100%" alt="Brightforth">
+<img src="../../docs/assets/banner.svg" width="100%" alt="BrightSist">
 
 # <img src="../../docs/assets/icons/flask.svg" width="28" height="28" alt="">&nbsp;NOWPayments sandbox test
 
@@ -23,7 +23,7 @@ For the payout step also set `NOWPAYMENTS_PAYOUT_EMAIL` and `NOWPAYMENTS_PAYOUT_
 ## Run it
 
 ```
-cd brightforth-wallet-service
+cd brightsist-wallet-service
 python3 payment-gateway-tests/nowpayments/test_nowpayments.py
 ```
 

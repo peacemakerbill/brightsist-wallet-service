@@ -1,4 +1,4 @@
-<img src="../docs/assets/banner.svg" width="100%" alt="Brightforth">
+<img src="../docs/assets/banner.svg" width="100%" alt="BrightSist">
 
 # <img src="../docs/assets/icons/flask.svg" width="28" height="28" alt="">&nbsp;Payment gateway tests
 

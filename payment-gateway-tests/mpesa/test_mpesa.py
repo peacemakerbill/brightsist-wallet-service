@@ -17,22 +17,22 @@ import urllib.error, urllib.request
 
 
 def find_root():
-    """The folder that holds the Brightforth repos: BRIGHTFORTH_ROOT, else one above this file, else the usual place."""
-    if os.environ.get("BRIGHTFORTH_ROOT"):
-        return os.environ["BRIGHTFORTH_ROOT"]
+    """The folder that holds the BrightSist repos: BRIGHTSIST_ROOT, else one above this file, else the usual place."""
+    if os.environ.get("BRIGHTSIST_ROOT"):
+        return os.environ["BRIGHTSIST_ROOT"]
     folder = os.path.dirname(os.path.abspath(__file__))
     while os.path.dirname(folder) != folder:
-        if os.path.isdir(os.path.join(folder, "brightforth-wallet-service")) and os.path.isdir(os.path.join(folder, "brightforth")):
+        if os.path.isdir(os.path.join(folder, "brightsist-wallet-service")) and os.path.isdir(os.path.join(folder, "brightsist")):
             return folder
         folder = os.path.dirname(folder)
-    return os.path.expanduser("~/MyProjects/brightforth")
+    return os.path.expanduser("~/MyProjects/brightsist")
 
 
 ROOT = find_root()
 AUTH = os.environ.get("BF_AUTH_URL", "http://localhost:9101")
 WALLET = os.environ.get("BF_WALLET_URL", "http://localhost:9105")
-ENV_FILE = os.path.join(ROOT, "brightforth-wallet-service", ".env")
-DEV = os.path.join(ROOT, "brightforth")
+ENV_FILE = os.path.join(ROOT, "brightsist-wallet-service", ".env")
+DEV = os.path.join(ROOT, "brightsist")
 LOG = os.path.join(DEV, "logs", "wallet.log")
 WAIT = int(os.environ.get("BF_WAIT", "90"))
 TEST_PHONE = "254708374149"
@@ -50,7 +50,7 @@ def say(mark, name, detail=""):
 
 def http(method, url, body=None, headers=None, timeout=60):
     """Returns (status, parsed body or text). Status 0 means nothing answered."""
-    head = {"User-Agent": "brightforth-mpesa-test", "skip_zrok_interstitial": "1"}
+    head = {"User-Agent": "brightsist-mpesa-test", "skip_zrok_interstitial": "1"}
     head.update(headers or {})
     data = None
     if body is not None:
@@ -469,7 +469,7 @@ def tests(admin, env):
         run(admin, "C2B register URLs", "POST", "/payments/mpesa/c2b/register-urls")
         account = input(f"M-Pesa number saved on a user's wallet, for C2B [{phone}]: ").strip() or phone
         simulated = run(admin, "C2B simulate", "POST", "/payments/mpesa/c2b/simulate",
-                        {"amount": "10", "msisdn": phone, "billRefNumber": account, "message": "Brightforth test"})
+                        {"amount": "10", "msisdn": phone, "billRefNumber": account, "message": "BrightSist test"})
         if simulated:
             expected.append(("C2B confirmation", ["/payments/c2b-confirmation"]))
 
@@ -489,7 +489,7 @@ def tests(admin, env):
         if not receipt:
             say("SKIP", "Transaction status", "no receipt to check")
         elif run(admin, f"Transaction status {receipt}", "POST", api + "/mpesa/transaction-status/query",
-                 {"transactionId": receipt, "remarks": "Brightforth test"}):
+                 {"transactionId": receipt, "remarks": "BrightSist test"}):
             result("Transaction status result", "transactionstatus")
 
     chosen_business = choose_business() if only & {"b2b", "hakikisha"} else None
@@ -507,7 +507,7 @@ def tests(admin, env):
                 say("SKIP", label, "name not confirmed")
             elif run(admin, f"{label} {number}", "POST", api + "/b2b/pay",
                      {"kind": kind, "receiverShortcode": number, "accountReference": account, "amount": 10, "currency": "KES",
-                      "remarks": "Brightforth test", "reference": reference(), "verifyRecipient": False}):
+                      "remarks": "BrightSist test", "reference": reference(), "verifyRecipient": False}):
                 result(label + " result", "b2b")
 
     if "b2c" not in only:
@@ -525,7 +525,7 @@ def tests(admin, env):
         say("SKIP", "B2Pochi", "no normal user signed in. It is paid from a user's wallet")
     elif ready("B2Pochi", "POCHI", "MPESA_POCHI_PARTY_A"):
         if pay_to_saved_number(user, "B2Pochi", "pochiPhoneNumber", POCHI_PHONE, "/api/v1/disbursements/b2pochi",
-                               {"amount": 10, "currency": "KES", "phoneNumber": POCHI_PHONE, "remarks": "Brightforth test",
+                               {"amount": 10, "currency": "KES", "phoneNumber": POCHI_PHONE, "remarks": "BrightSist test",
                                 "occasion": "Test", "reference": reference()}):
             result("B2Pochi result", "b2pochi")
 
@@ -537,7 +537,7 @@ def tests(admin, env):
         elif ready("Reversal", "REVERSAL", "MPESA_REVERSAL_RECEIVER_PARTY"):
             amount = int(float(chosen.get("amount") or 0))
             if run(admin, f"Reversal {chosen['transactionId']}", "POST", api + "/mpesa/reversal",
-                   {"transactionId": chosen["transactionId"], "amount": amount, "remarks": "Brightforth test", "reference": reference()}):
+                   {"transactionId": chosen["transactionId"], "amount": amount, "remarks": "BrightSist test", "reference": reference()}):
                 result("Reversal result", "reversal")
 
     return expected

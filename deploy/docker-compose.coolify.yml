@@ -1,5 +1,5 @@
 services:
-  brightforth-wallet-service:
+  brightsist-wallet-service:
     build:
       context: ..
     env_file:

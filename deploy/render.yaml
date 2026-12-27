@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: brightforth-wallet-service
+    name: brightsist-wallet-service
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .

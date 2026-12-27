@@ -34,7 +34,7 @@ def nowpayments(path):
     """(status, body) of one read from the sandbox. A reply that is not JSON comes back as its first words."""
     # The service in front of NOWPayments turns away Python's own user agent with a 403.
     ask = urllib.request.Request(API + path, headers={
-        "x-api-key": STATE["key"], "User-Agent": "brightforth-gateway-test/1.0", "Accept": "application/json"})
+        "x-api-key": STATE["key"], "User-Agent": "brightsist-gateway-test/1.0", "Accept": "application/json"})
     try:
         with urllib.request.urlopen(ask, timeout=60) as r:
             status, text = r.status, r.read()

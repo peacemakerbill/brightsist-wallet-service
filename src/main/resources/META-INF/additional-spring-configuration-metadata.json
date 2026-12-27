@@ -192,7 +192,7 @@
       "name": "mpesa.daraja.express-checkout.partner-name",
       "type": "java.lang.String",
       "description": "Partner/organization name displayed to the merchant in the USSD PIN prompt during B2B Express Checkout.",
-      "defaultValue": "Brightforth"
+      "defaultValue": "BrightSist"
     },
     {
       "name": "mpesa.daraja.express-checkout.callback-url",
@@ -585,7 +585,7 @@
     {
       "name": "app.support-email",
       "type": "java.lang.String",
-      "defaultValue": "support@brightforth.com",
+      "defaultValue": "support@brightsist.com",
       "description": "Support address shown in the footer of the emails this service sends."
     },
     {
@@ -874,8 +874,8 @@
           "description": "Root logger level."
         },
         {
-          "value": "com.brightforth",
-          "description": "All Brightforth application classes."
+          "value": "com.brightsist",
+          "description": "All BrightSist application classes."
         },
         {
           "value": "org.springframework.data.mongodb",

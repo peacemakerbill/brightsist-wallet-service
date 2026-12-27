@@ -32,4 +32,4 @@ jobs:
       - name: Build and test
         run: bash ./mvnw -B -ntp -Dmaven.wagon.http.retryHandler.count=3 verify
         env:
-          BRIGHTFORTH_TEST_MONGODB_URI: mongodb://localhost:27017/brightforth_test?replicaSet=rs0&directConnection=true
+          BRIGHTSIST_TEST_MONGODB_URI: mongodb://localhost:27017/brightsist_test?replicaSet=rs0&directConnection=true

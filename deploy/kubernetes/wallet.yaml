@@ -11,14 +11,14 @@ spec:
     matchLabels: {app: wallet}
   template:
     metadata:
-      labels: {app: wallet, app.kubernetes.io/part-of: brightforth}
+      labels: {app: wallet, app.kubernetes.io/part-of: brightsist}
     spec:
       enableServiceLinks: false
       automountServiceAccountToken: false
       securityContext: {runAsNonRoot: true, runAsUser: 65534, runAsGroup: 65534, fsGroup: 65534}
       containers:
         - name: wallet
-          image: brightforth/brightforth-wallet:local
+          image: brightsist/brightsist-wallet:local
           imagePullPolicy: IfNotPresent
           ports:
             - {containerPort: 9105}

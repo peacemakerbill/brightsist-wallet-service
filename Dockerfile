@@ -7,7 +7,7 @@ RUN mvn -B -q -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /build/target/brightforth-wallet-service-1.0.0.jar app.jar
+COPY --from=build /build/target/brightsist-wallet-service-1.0.0.jar app.jar
 USER 65534
 ENV PORT=9105
 EXPOSE 9105

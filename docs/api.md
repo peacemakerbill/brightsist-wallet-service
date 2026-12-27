@@ -4,7 +4,7 @@
 
 How to read the tables:
 
-- **Access** says who may call the route. *Public* needs no sign-in. *Signed in* needs a bearer token from the auth service. A role name (for example `ADMIN` or `MODERATOR`) needs a token that carries it. *Internal* is for other Brightforth services and needs the `X-Internal-Api-Key` header.
+- **Access** says who may call the route. *Public* needs no sign-in. *Signed in* needs a bearer token from the auth service. A role name (for example `ADMIN` or `MODERATOR`) needs a token that carries it. *Internal* is for other BrightSist services and needs the `X-Internal-Api-Key` header.
 - **Body** lists the top-level fields of a JSON request. Routes that take a file use `multipart/form-data` and say so.
 - A path part in braces, such as `{userId}`, is replaced by an id. A query parameter shows its default in brackets, and optional ones say so.
 
@@ -186,7 +186,7 @@ How to read the tables:
 |---|---|---|---|---|
 | `POST` | `/api/v1/disbursements` | signed in | Disburse. | `amount`, `destination`, `provider`, `currency`, `reference`, `remarks`, `flutterwaveAccountBank`, `flutterwaveAccountNumber`, `flutterwaveTransferType`, `flutterwaveBeneficiaryName`, `nowPaymentsCurrency`, `nowPaymentsPriceCurrency` |
 | `POST` | `/api/v1/disbursements/b2b` | signed in | Pays a till or a paybill out of the caller's own wallet. | `amount`, `currency`, `kind`, `number`, `accountReference`, `remarks`, `reference` |
-| `POST` | `/api/v1/disbursements/b2pochi` | signed in | Withdraws from the caller's own brightforth wallet directly into their own Pochi la Biashara business account (CommandID BusinessPayToPochi) instead of their main M-Pesa balance. | `amount`, `phoneNumber`, `remarks`, `occasion`, `reference`, `currency` |
+| `POST` | `/api/v1/disbursements/b2pochi` | signed in | Withdraws from the caller's own brightsist wallet directly into their own Pochi la Biashara business account (CommandID BusinessPayToPochi) instead of their main M-Pesa balance. | `amount`, `phoneNumber`, `remarks`, `occasion`, `reference`, `currency` |
 | `GET` | `/api/v1/disbursements/history` | signed in | Every disbursement for the authenticated user, across all five providers, newest first. Query `status` (optional). Query `provider` (optional). |  |
 | `POST` | `/api/v1/disbursements/nowpayments/{disbursementId}/verify` | signed in | Verify now payments disbursement. | `verificationCode` |
 

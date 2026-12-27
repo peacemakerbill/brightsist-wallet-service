@@ -1,4 +1,4 @@
-<img src="../../docs/assets/banner.svg" width="100%" alt="Brightforth">
+<img src="../../docs/assets/banner.svg" width="100%" alt="BrightSist">
 
 # <img src="../../docs/assets/icons/flask.svg" width="28" height="28" alt="">&nbsp;Stripe tests
 
@@ -28,7 +28,7 @@ Type the values into the file yourself. Leave the two webhook secrets alone: the
 The services must be running and zrok enabled, as for the M-Pesa tests.
 
 ```
-cd ~/MyProjects/brightforth/brightforth-wallet-service
+cd ~/MyProjects/brightsist/brightsist-wallet-service
 python3 payment-gateway-tests/stripe/test_stripe.py
 ```
 
@@ -53,4 +53,4 @@ Cards saved by the run are removed at the end.
 | Stripe refused the secret key | Copy it again from the test mode API keys page |
 | Could not start bank linking | Finish the Connect setup in the dashboard |
 | Transfer to connected account failed | The platform's country must be able to send USD to a United States account |
-| Nothing came in 60 seconds | Check `brightforth/logs/wallet.log` and that zrok is still running |
+| Nothing came in 60 seconds | Check `brightsist/logs/wallet.log` and that zrok is still running |

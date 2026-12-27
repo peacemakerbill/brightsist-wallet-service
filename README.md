@@ -1,10 +1,10 @@
-<img src="docs/assets/banner.svg" width="100%" alt="Brightforth Wallet Service">
+<img src="docs/assets/banner.svg" width="100%" alt="BrightSist Wallet Service">
 
-# <img src="docs/assets/icons/target.svg" width="28" height="28" alt="">&nbsp;Brightforth Wallet Service
+# <img src="docs/assets/icons/target.svg" width="28" height="28" alt="">&nbsp;BrightSist Wallet Service
 
-[![CI](https://github.com/peacemakerbill/brightforth-wallet-service/actions/workflows/ci.yml/badge.svg)](https://github.com/peacemakerbill/brightforth-wallet-service/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-FF5A36?labelColor=101014) ![Spring Boot 4.2](https://img.shields.io/badge/Spring%20Boot-4.2-1F7A4D?labelColor=101014) ![MongoDB database](https://img.shields.io/badge/MongoDB-database-1F7A4D?labelColor=101014) ![Port 9105](https://img.shields.io/badge/Port-9105-4B4B57?labelColor=101014)
+[![CI](https://github.com/peacemakerbill/brightsist-wallet-service/actions/workflows/ci.yml/badge.svg)](https://github.com/peacemakerbill/brightsist-wallet-service/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-FF5A36?labelColor=101014) ![Spring Boot 4.2](https://img.shields.io/badge/Spring%20Boot-4.2-1F7A4D?labelColor=101014) ![MongoDB database](https://img.shields.io/badge/MongoDB-database-1F7A4D?labelColor=101014) ![Port 9105](https://img.shields.io/badge/Port-9105-4B4B57?labelColor=101014)
 
-One US dollar wallet for every person on Brightforth. Money comes in and goes out through five providers: M-Pesa, Stripe, PayPal, Flutterwave and NOWPayments. The funding service moves sponsor money through this service into campaign escrow and out to creators and creditors.
+One US dollar wallet for every person on BrightSist. Money comes in and goes out through five providers: M-Pesa, Stripe, PayPal, Flutterwave and NOWPayments. The funding service moves sponsor money through this service into campaign escrow and out to creators and creditors.
 
 Java 21, Spring Boot 4.2, MongoDB. Runs on port `9105`.
 
@@ -33,7 +33,7 @@ Java 21, Spring Boot 4.2, MongoDB. Runs on port `9105`.
 - Providers that charge in another currency, such as M-Pesa in shillings, are converted at the live Frankfurter rate and the rate is kept on the record
 - Wallet to wallet transfers with a configurable fee, saved cards and linked payout accounts, and a preferred display currency that never changes the stored balance
 - Name check on the phone number before an M-Pesa payout, using the Safaricom B2C Hakikisha product
-- Paybill payments are matched to a wallet by the owner's M-Pesa number. The [C2B Hakikisha service](https://github.com/peacemakerbill/brightforth-c2b-hakikisha-service) reads the wallet list from `/internal/accounts` and shows the owner's name before the customer pays
+- Paybill payments are matched to a wallet by the owner's M-Pesa number. The [C2B Hakikisha service](https://github.com/peacemakerbill/brightsist-c2b-hakikisha-service) reads the wallet list from `/internal/accounts` and shows the owner's name before the customer pays
 - Reconciliation: stuck deposits and withdrawals are listed for staff, and a sweeper settles what a provider callback never reported
 - Finance tools: reports, gateway balances, manual credits and debits with a reason on record, exchange rates, and M-Pesa balance, status, reversal and pull queries
 - Settings that staff change at runtime are stored encrypted in MongoDB and applied before `.env`
@@ -121,7 +121,7 @@ A person keeps the people they pay often (`/api/v1/wallet/payees`). A recipient 
 
 ### Payment requests and links
 
-Someone can ask another person to pay them (`/api/v1/wallet/requests`). A request has an amount from USD 0.50 to 100,000, an optional note, an optional payer email and a ten character code. It stays open for 7 days, and a person can have 20 open at a time. The link is `/pay/request.html?c=CODE` on this service. It shows the amount, the note and the asker's email with most of it hidden, and tells the payer to open Brightforth and pay with the code. Paying is a normal wallet transfer, so the usual fee, limits and frozen wallet checks apply, and the transfer uses `REQ-` and the code as its reference so a request cannot be paid twice. If the transfer fails, the request is open again. A request made for one email can be paid only by that wallet, and nobody can pay their own. The asker can cancel an open request, and the payer can decline it.
+Someone can ask another person to pay them (`/api/v1/wallet/requests`). A request has an amount from USD 0.50 to 100,000, an optional note, an optional payer email and a ten character code. It stays open for 7 days, and a person can have 20 open at a time. The link is `/pay/request.html?c=CODE` on this service. It shows the amount, the note and the asker's email with most of it hidden, and tells the payer to open BrightSist and pay with the code. Paying is a normal wallet transfer, so the usual fee, limits and frozen wallet checks apply, and the transfer uses `REQ-` and the code as its reference so a request cannot be paid twice. If the transfer fails, the request is open again. A request made for one email can be paid only by that wallet, and nobody can pay their own. The asker can cancel an open request, and the payer can decline it.
 
 ### Scheduled top-ups
 
@@ -260,7 +260,7 @@ The STK push and paybill callbacks avoid the word `mpesa` in their address, beca
 
 ## <img src="docs/assets/icons/rocket.svg" width="22" height="22" alt="">&nbsp;Getting started
 
-To run the whole platform at once, start with the [root repository](https://github.com/peacemakerbill/brightforth). The steps below run this service by itself.
+To run the whole platform at once, start with the [root repository](https://github.com/peacemakerbill/brightsist). The steps below run this service by itself.
 
 ### 1. Install the requirements
 
@@ -275,16 +275,16 @@ Maven is not needed. The wrapper (`./mvnw`) downloads it.
 The ledger uses multi-document transactions, so MongoDB must run as a replica set. A single node is fine:
 
 ```bash
-docker run -d --name brightforth-mongo -p 27017:27017 -v brightforth-mongo:/data/db mongo:8 --replSet rs0
+docker run -d --name brightsist-mongo -p 27017:27017 -v brightsist-mongo:/data/db mongo:8 --replSet rs0
 sleep 5
-docker exec brightforth-mongo mongosh --quiet --eval 'rs.initiate()'
+docker exec brightsist-mongo mongosh --quiet --eval 'rs.initiate()'
 ```
 
 ### 3. Create the keys
 
 ```bash
-git clone https://github.com/peacemakerbill/brightforth-wallet-service.git
-cd brightforth-wallet-service
+git clone https://github.com/peacemakerbill/brightsist-wallet-service.git
+cd brightsist-wallet-service
 cp .env.example .env
 ```
 
@@ -314,7 +314,7 @@ Settings are read from environment variables, or from `.env` in the project root
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `MONGODB_URI` | yes | `mongodb://localhost:27017/brightforth_wallet_usd?replicaSet=rs0&directConnection=true` | MongoDB connection string. Must be a replica set |
+| `MONGODB_URI` | yes | `mongodb://localhost:27017/brightsist_wallet_usd?replicaSet=rs0&directConnection=true` | MongoDB connection string. Must be a replica set |
 | `JWT_PUBLIC_KEY` | yes |  | RSA public key that verifies tokens. Base64 DER. Same value in all six services |
 | `INTERNAL_API_KEY` | yes |  | Key for service to service calls. At least 32 characters. Same value in all six services |
 | `AUTH_SERVICE_URL` | no | `http://localhost:9101` | The auth service, asked for emails, names and logged out sessions |
@@ -380,7 +380,7 @@ All 180 routes are in [docs/api.md](docs/api.md), with who may call each one and
 | `GET` | `/api/v1/admin/reconciliation/unmatched` | M-Pesa payments that belong to no wallet (finance) |
 | `GET` | `/api/v1/admin/reconciliation/name-checks` | The names M-Pesa gave for phones, tills and paybills that were checked (finance) |
 
-`/internal` routes are for other Brightforth services and carry the shared key. The funding service uses `/internal/ledger/contribute`, `settle`, `release` and `refund`, in whole cents.
+`/internal` routes are for other BrightSist services and carry the shared key. The funding service uses `/internal/ledger/contribute`, `settle`, `release` and `refund`, in whole cents.
 
 ## <img src="docs/assets/icons/monitor.svg" width="22" height="22" alt="">&nbsp;The console and Postman
 
@@ -400,7 +400,7 @@ The console is a small web page that talks to the service the way the app does. 
 
 ### Postman
 
-[`postman/Brightforth-Wallet.postman_collection.json`](postman/Brightforth-Wallet.postman_collection.json) holds a request for every route of the service, in folders that follow the paths. Import it, then:
+[`postman/BrightSist-Wallet.postman_collection.json`](postman/BrightSist-Wallet.postman_collection.json) holds a request for every route of the service, in folders that follow the paths. Import it, then:
 
 1. Open the collection variables. Set `email` and `password` to an account that exists. `baseUrl` is `http://localhost:9105` and `authUrl` is `http://localhost:9101`.
 2. Run **Login (run this first)**. Its test script stores `token` and `userId` for the other requests.
@@ -411,7 +411,7 @@ Path values such as `{{postId}}` are collection variables too: fill them in from
 ## <img src="docs/assets/icons/folder.svg" width="22" height="22" alt="">&nbsp;Project layout
 
 ```text
-src/main/java/com/brightforth/wallet/
+src/main/java/com/brightsist/wallet/
   controllers/     HTTP endpoints
   services/        business logic, one service per provider and direction
   models/          MongoDB documents, with request types in models/dto and enums in models/enums
@@ -435,7 +435,7 @@ This is the same command CI runs on every push and pull request. It runs the uni
 The integration tests start the real service against MongoDB, with a stand-in for the auth service, and are skipped unless you give them a throwaway database. The database must be a replica set, because the ledger writes in transactions:
 
 ```bash
-BRIGHTFORTH_TEST_MONGODB_URI="mongodb://localhost:27017/brightforth_test?replicaSet=rs0&directConnection=true" ./mvnw verify
+BRIGHTSIST_TEST_MONGODB_URI="mongodb://localhost:27017/brightsist_test?replicaSet=rs0&directConnection=true" ./mvnw verify
 ```
 
 The tests use a database of their own, named after the one you give with `_wallet` added. CI starts a MongoDB replica set and sets the variable, so these tests run on every push.
@@ -461,7 +461,7 @@ The `Dockerfile` builds a runnable image. Examples for Fly.io, Render, Railway a
 | A withdrawal says part of the balance is held | An earlier withdrawal is still waiting for its provider. Check it in the Activity tab, or wait for it to settle |
 | Rates fail | The wallet could not reach Frankfurter. Check the network, or set `EXCHANGE_RATE_BASE_URL` |
 | Transactions fail with a transaction error | MongoDB is not a replica set |
-| You need to see what a provider sent to a callback | Set `logging.level.com.brightforth.wallet.filter.CallbackRequestLoggingFilter=DEBUG`. The body is logged with secrets, emails and long numbers masked, and cut short. The logs never hold raw provider replies |
+| You need to see what a provider sent to a callback | Set `logging.level.com.brightsist.wallet.filter.CallbackRequestLoggingFilter=DEBUG`. The body is logged with secrets, emails and long numbers masked, and cut short. The logs never hold raw provider replies |
 
 ## <img src="docs/assets/icons/flask.svg" width="22" height="22" alt="">&nbsp;Payment gateway tests
 
