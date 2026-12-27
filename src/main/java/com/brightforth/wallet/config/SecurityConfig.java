@@ -100,7 +100,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/email-assets/**").permitAll()
-                .requestMatchers("/health", "/error", "/pay/**", "/console", "/console/", "/console/**", "/payments/stripe/config", "/api/v1/wallet/requests/public/*").permitAll()
+                .requestMatchers("/health", "/error", "/pay/**", "/console", "/console/", "/console/**", "/payments/stripe/config", "/api/v1/wallet/requests/public/*", "/api/v1/wallet/crypto/logos/*").permitAll()
                 .requestMatchers(CALLBACKS).permitAll()
                 .requestMatchers("/internal/**").hasRole("INTERNAL_SERVICE")
                 .requestMatchers("/api/v1/admin/**", "/payments/mpesa/c2b/**").hasAnyRole("ADMIN", "FINANCE")

@@ -22,6 +22,8 @@ public class WebConfig implements WebMvcConfigurer {
                     "/health",
                     // Mail readers fetch the pictures in emails. Many people share a few addresses, so no limit applies here.
                     "/email-assets/**",
+                    // A list of coins asks for many small pictures at once.
+                    "/api/v1/wallet/crypto/logos/*",
                     // Provider callbacks come from Safaricom, Stripe, PayPal, Flutterwave and NOWPayments, not from users.
                     // The M-Pesa paths with no "mpesa" in them are deliberate: Safaricom's sandbox refuses callback
                     // addresses that contain that word (400.002.02 "Invalid CallBackURL").
