@@ -18,4 +18,6 @@ All options build the `Dockerfile` in the repository root. Set the variables fro
 
 These files are a starting point and have not been run against the platforms yet.
 
+Step by step: [all setups](https://github.com/peacemakerbill/brightforth/blob/main/deploy/README.md), [Kubernetes](https://github.com/peacemakerbill/brightforth/blob/main/deploy/kubernetes/README.md), [errors and fixes](https://github.com/peacemakerbill/brightforth/blob/main/deploy/troubleshooting/README.md).
+
 Before going live: use new secrets (not the ones from your laptop), set `CORS_ALLOWED_ORIGINS` and `FRONTEND_URL` to your real frontend, set `PUBLIC_URL` to the address providers can reach, keep `CONSOLE_ENABLED=false`, and never expose `/internal/**` to the internet.
