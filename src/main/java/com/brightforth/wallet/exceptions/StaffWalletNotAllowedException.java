@@ -6,6 +6,8 @@ package com.brightforth.wallet.exceptions;
  */
 @SuppressWarnings("serial")
 public class StaffWalletNotAllowedException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
     public StaffWalletNotAllowedException(String message) {
         super(message);
     }
